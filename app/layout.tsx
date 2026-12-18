@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 
 import "./globals.css";
+import "./christmas.css";
+import { SnowAccumulation } from "./components/snow-accumulation";
+import { ThemeToggle } from "./components/theme-toggle";
 import { themeInitScript } from "@/src/lib/theme";
 
 const sans = localFont({
@@ -62,6 +65,9 @@ export default function RootLayout({
     <html lang="cs" data-theme="light" suppressHydrationWarning>
       <body className={`${sans.variable} ${display.variable}`}>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <ThemeToggle />
+        <div className="winter-snow" aria-hidden="true" />
+        <SnowAccumulation />
         {children}
       </body>
     </html>

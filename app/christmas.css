@@ -1,0 +1,642 @@
+.theme-bar {
+  position: relative;
+  background: var(--surface-strong);
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+}
+
+.theme-bar-inner {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.6rem 1.5rem;
+  flex-wrap: wrap;
+  min-height: 3.25rem;
+  max-width: 1920px;
+  margin-inline: auto;
+  padding: 0.4rem clamp(0.75rem, 3vw, 2rem);
+}
+
+.theme-options,
+.theme-options label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  color: var(--foreground);
+  font-size: 0.78rem;
+}
+
+.theme-options select {
+  max-width: 100%;
+  min-height: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  color: var(--foreground);
+  padding: 0.25rem 0.45rem;
+}
+
+.theme-options input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--winter-ice, #2563eb);
+}
+
+:root :is(.winter-lights, .winter-transmission, .winter-snow-option, .winter-snow, .winter-snow-accumulation, .winter-footer, .christmas-bells, .winter-mobile-navigation) {
+  display: none;
+}
+
+html[data-winter] {
+  --winter-night: #091422;
+  --winter-panel: #111f31;
+  --winter-raised: #172a41;
+  --winter-ice: #a4d6ff;
+  --winter-gold: #f0c992;
+  --winter-green: #99c5a5;
+  --winter-red: #ed999d;
+  --winter-line: #9dcaff35;
+  --winter-scenery: url("/winter-radio-cabin.webp");
+
+  --background: var(--winter-night);
+  --foreground: #f0f7ff;
+  --muted: #b0c5d9;
+  --surface: #111f31ed;
+  --surface-strong: #101d2e;
+  --border: var(--winter-line);
+}
+
+html[data-theme="dark"][data-winter] body {
+  background:
+    linear-gradient(180deg, #09142262, var(--background) 32rem),
+    linear-gradient(90deg, #091422ed, #09142236),
+    var(--winter-scenery) center top / max(100%, 64rem) auto no-repeat,
+    var(--background);
+}
+
+html[data-winter] .theme-bar {
+  z-index: 4;
+  border-color: #e7bd7a38;
+  background: linear-gradient(110deg, #152e42, #0c1828 62%);
+}
+
+html[data-winter] .theme-bar-inner {
+  padding-top: 1rem;
+  justify-content: space-between;
+}
+
+html[data-winter] .winter-transmission {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  font: 600 0.72rem/1.5 ui-monospace, "Segoe UI Mono", Consolas, monospace;
+  letter-spacing: 0.09em;
+  color: var(--winter-gold);
+}
+
+.winter-transmission-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--winter-green);
+  box-shadow: 0 0 0.5rem #99c5a55c;
+}
+
+.winter-countdown {
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  min-inline-size: 7.8rem;
+}
+
+html[data-winter] .winter-snow-option {
+  display: flex;
+}
+
+html[data-winter] .winter-lights {
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+  height: 14px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 52px 7px at 52px 0, transparent 87%, #94b7bd45 92% 98%, transparent 100%)
+    repeat-x left top / 104px 12px;
+}
+
+.winter-lights::before,
+.winter-lights::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  animation: winter-lights 7s ease-in-out infinite alternate;
+  background:
+    radial-gradient(circle at 29px 6px, #fff2ce 0 1.3px, #eab46b88 2px, #eab46b25 3.5px, transparent 6px),
+    radial-gradient(circle at 78px 6px, #eff9ff 0 1.3px, #a4d6ff9e 2px, #a4d6ff23 3.5px, transparent 6px);
+  background-size: 104px 14px;
+  background-repeat: repeat-x;
+}
+
+.winter-lights::after {
+  animation-delay: -3s;
+  background:
+    radial-gradient(circle at 52px 7px, #d6ffe0 0 1.1px, #8ebba771 2px, transparent 5px),
+    radial-gradient(circle at 104px 3px, #ffdbd9 0 1.1px, #ef919177 2px, transparent 5px);
+  background-size: 104px 14px;
+  background-repeat: repeat-x;
+}
+
+@keyframes winter-lights {
+  0%, 15% { opacity: 0.46; }
+  60%, 100% { opacity: 0.94; }
+}
+
+html[data-winter][data-winter-snow] .winter-snow {
+  position: fixed;
+  inset: 0;
+  display: block;
+  overflow: clip;
+  pointer-events: none;
+  z-index: 2;
+}
+
+html[data-winter][data-winter-snow] .winter-snow-accumulation {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.winter-snow::before,
+.winter-snow::after {
+  content: "";
+  position: absolute;
+  inset: -270px -96px 0;
+  background-image:
+    radial-gradient(circle at 22px 48px, #f3fbff 0.65px, transparent 1.5px),
+    radial-gradient(circle at 73px 173px, #f3fbff 0.8px, transparent 1.6px),
+    radial-gradient(circle at 143px 98px, #e0efff 0.7px, transparent 1.45px),
+    radial-gradient(circle at 124px 226px, #f3fbff 0.6px, transparent 1.2px);
+  background-size: 192px 270px;
+  opacity: 0.27;
+  animation: winter-snowfall 41s linear infinite;
+}
+
+.winter-snow::after {
+  background-image:
+    radial-gradient(circle at 50px 85px, #fff 1px, transparent 2px),
+    radial-gradient(circle at 177px 198px, #e0efff 0.83px, transparent 1.8px);
+  opacity: 0.4;
+  animation-name: winter-snowfall-near;
+  animation-duration: 25s;
+  animation-delay: -13s;
+}
+
+@keyframes winter-snowfall {
+  from { transform: translate3d(-96px, 0, 0); }
+  to { transform: translate3d(96px, 270px, 0); }
+}
+
+@keyframes winter-snowfall-near {
+  from { transform: translate3d(96px, 0, 0); }
+  to { transform: translate3d(-96px, 270px, 0); }
+}
+
+html[data-theme="dark"][data-winter] :is(.glass-panel, .winter-home-stats) {
+  border-color: var(--winter-line);
+  box-shadow: inset 0 1px #e8f7ff18, 0 12px 32px #02070f38;
+}
+
+html[data-theme="dark"][data-winter] .winter-sidebar {
+  background:
+    linear-gradient(180deg, #0b182342 0, #0d1b2bfa 16rem, #0d1b2b 40rem),
+    var(--winter-scenery) 28% top / auto 18rem no-repeat !important;
+  border-color: var(--winter-line) !important;
+}
+
+html[data-winter] .winter-sidebar nav a {
+  border-color: var(--winter-line);
+  box-shadow: inset 0 1px #e8f7ff0d;
+}
+
+html[data-theme="dark"][data-winter] .winter-sidebar nav a:hover {
+  background: var(--winter-raised) !important;
+  border-color: #a4d6ff88 !important;
+  transform: none;
+}
+
+html[data-winter] .winter-brand {
+  position: relative;
+  text-shadow: 0 -0.5px #fff, 0 0 1rem #c6e8ff48;
+}
+
+html[data-winter] .winter-brand::before,
+html[data-winter] .winter-brand::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+html[data-winter] .winter-brand::before {
+  top: -0.36em;
+  left: 0.02em;
+  width: 0.52em;
+  height: 0.32em;
+  border-radius: 72% 25% 7% 9%;
+  background: linear-gradient(145deg, #f59da0, #ac454d 70%);
+  transform: rotate(-17deg);
+}
+
+html[data-winter] .winter-brand::after {
+  top: -0.38em;
+  left: -0.035em;
+  width: 0.66em;
+  height: 0.41em;
+  background:
+    radial-gradient(circle at 87% 14%, #f6f9ff 0 0.06em, transparent 0.075em),
+    radial-gradient(circle at 9% 85%, #f6f9ff 0 0.045em, transparent 0.06em),
+    radial-gradient(circle at 86% 85%, #f6f9ff 0 0.045em, transparent 0.06em),
+    linear-gradient(#f6f9ff, #f6f9ff) center 95% / 78% 0.1em no-repeat;
+  transform: rotate(-17deg);
+}
+
+html[data-winter] .winter-home-hero {
+  isolation: isolate;
+  border-color: #b9ddff59;
+  background: #0c1a2a;
+  box-shadow: inset 0 1px #dceeff38, 0 22px 64px #01061366;
+  padding: clamp(1.15rem, 3vw, 2.8rem);
+}
+
+html[data-winter] .winter-home-backdrop {
+  --winter-photo-height: clamp(22rem, 39vw, 35rem);
+  inset: 0 0 auto;
+  height: var(--winter-photo-height);
+  background:
+    linear-gradient(0deg, #0c1a2a, transparent 44%),
+    linear-gradient(90deg, #061322c9 0%, #06132274 36%, transparent 65%),
+    var(--winter-scenery) center top / cover no-repeat;
+}
+
+html[data-winter] .winter-home-layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.2rem;
+}
+
+html[data-winter] .winter-home-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(17rem, 34vw, 27rem);
+  max-width: min(100%, 32rem);
+}
+
+html[data-winter] .winter-home-intro > p {
+  color: var(--winter-gold);
+  letter-spacing: 0.28em;
+}
+
+html[data-winter] .winter-home-intro h1 {
+  font-size: clamp(3.1rem, 7vw, 7rem);
+  color: #f7fbff;
+  letter-spacing: -0.035em;
+  text-shadow: 0 -0.6px white, 0 0 1.8rem #80bcf478, 0 4px 18px #041220;
+}
+
+html[data-winter] .winter-home-intro a:first-child {
+  background: #f1d6ae !important;
+  color: #132339 !important;
+}
+
+html[data-winter] .winter-home-intro a:first-child:hover {
+  background: #ffe5bf !important;
+}
+
+html[data-winter] .winter-home-stats {
+  background: var(--winter-panel);
+}
+
+html[data-winter] .winter-home-stats .text-red-700 {
+  color: var(--winter-gold);
+}
+
+html[data-winter] .winter-home-stats > div:first-of-type {
+  grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+}
+
+@media (min-width: 70rem) {
+  html[data-winter] .winter-home-backdrop::after {
+    position: absolute;
+    top: 6%;
+    left: 62.5%;
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--winter-red);
+    box-shadow: 0 0 0.65rem #ff798f;
+    animation: winter-beacon 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes winter-beacon {
+  0%, 100% { opacity: 0.15; }
+  40%, 54% { opacity: 1; }
+}
+
+html[data-theme="dark"][data-winter] .solar-app {
+  --solar-bg: var(--winter-night);
+  --solar-panel: var(--winter-panel);
+  --solar-panel-subtle: var(--winter-raised);
+  --solar-charge-tile: var(--winter-raised);
+  --solar-text: var(--foreground);
+  --solar-muted: var(--muted);
+  --solar-border: var(--winter-line);
+  --solar-control: var(--winter-ice);
+  --solar-control-hover: #d3ecff;
+  --solar-chart-blue: #a9d8ff;
+  --solar-chart-purple: #ccbdfc;
+  --solar-chart-red: #f3a6a8;
+  --solar-chart-green: #9bdfbe;
+  --solar-chart-orange: #f0c992;
+  --solar-chart-sky: #8ddaf5;
+  --solar-chart-cyan: #96e5e3;
+  --solar-chart-temperature: #ffd297;
+  --solar-chart-pressure: #bdd9fa;
+  --solar-chart-danger: #f3a6a8;
+  --solar-design-chart: #9dcfff;
+  background: linear-gradient(160deg, #0e2134, var(--solar-bg) 34rem);
+}
+
+html[data-winter] .winter-solar-header {
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.3rem;
+  min-height: 11rem;
+  border: 1px solid #a6d4ff55;
+  border-radius: 1.3rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: linear-gradient(90deg, #081729f2, #0a1a2c9c 58%, #0a1a2c28), var(--winter-scenery) center 55% / cover;
+  box-shadow: inset 0 1px #f4fbff38;
+}
+
+html[data-winter] .winter-solar-header h1 {
+  color: #f6fbff;
+  text-shadow: 0 0 1rem #9ed4ff50;
+}
+
+html[data-winter] .winter-solar-header > div:first-child > p {
+  color: var(--winter-gold);
+}
+
+html[data-winter] .winter-solar-status {
+  border: 1px solid #a4d6ff55;
+  border-radius: 0.65rem;
+  padding: 0.5rem 0.65rem;
+  background: #081522e8;
+  color: var(--muted);
+}
+
+html[data-winter] .solar-panel {
+  box-shadow: inset 0 1px #d6eeff18;
+}
+
+html[data-winter] .solar-app .solar-device-card--compact .solar-switch {
+  width: 49px;
+  height: 28px;
+  border-color: #9dcaff64;
+  background: #22354a;
+}
+
+html[data-winter] .solar-app .solar-device-card--compact .solar-switch--on {
+  border-color: #99c5a5a8;
+  background: #295746;
+}
+
+html[data-winter] .solar-app .solar-device-card--compact .solar-switch:disabled {
+  opacity: 0.72;
+}
+
+html[data-winter] .solar-app .solar-device-card--compact .solar-switch > span {
+  --bell-highlight: #f3f8fd;
+  --bell-metal: #b6cadd;
+  --bell-shadow: #647d96;
+  --bell-slot: #253648;
+  top: 5px;
+  left: 4px;
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(circle at 34% 26%, var(--bell-highlight), var(--bell-metal) 42%, var(--bell-shadow) 85%);
+  box-shadow: inset 0 0 0 1px #ffffff42, 0 1px 3px #0108119c;
+}
+
+html[data-winter] .solar-app .solar-device-card--compact .solar-switch--on > span {
+  --bell-highlight: #fff3c9;
+  --bell-metal: #eab969;
+  --bell-shadow: #a76a30;
+  --bell-slot: #583917;
+  transform: translateX(21px);
+}
+
+html[data-winter] .solar-switch > span::before,
+html[data-winter] .solar-switch > span::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+html[data-winter] .solar-switch > span::before {
+  top: -3px;
+  left: 6px;
+  width: 6px;
+  height: 5px;
+  border: 1.5px solid var(--bell-metal);
+  border-radius: 50%;
+}
+
+html[data-winter] .solar-switch > span::after {
+  inset: auto 3px 3px;
+  height: 5px;
+  background:
+    radial-gradient(circle at 2px 2px, var(--bell-slot) 1.5px, transparent 1.7px),
+    radial-gradient(circle at 10px 2px, var(--bell-slot) 1.5px, transparent 1.7px),
+    linear-gradient(var(--bell-slot), var(--bell-slot)) center 1.5px / 8px 1px no-repeat;
+  transform: rotate(12deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-winter] .solar-switch,
+  html[data-winter] .solar-switch > span {
+    transition: none;
+  }
+}
+
+html[data-winter] .christmas-bells {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #e8ba7373;
+  border-radius: 0.6rem;
+  color: var(--winter-gold);
+  background: #d4a15b12;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html[data-winter] .christmas-bells[aria-pressed="false"] {
+  color: var(--muted);
+  border-color: var(--winter-line);
+  background: var(--winter-raised);
+}
+
+html[data-winter] .christmas-bells[aria-pressed="false"] span {
+  filter: grayscale(1);
+}
+
+html[data-winter] table :is(thead, tfoot) {
+  color: var(--winter-ice);
+  background-color: #20385052;
+}
+
+html[data-winter] table :is(th, td) {
+  border-color: var(--winter-line);
+}
+
+html[data-theme="dark"][data-winter] :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  border-color: var(--winter-line) !important;
+  background-color: var(--winter-panel) !important;
+  color: var(--foreground) !important;
+}
+
+html[data-winter] :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--winter-ice);
+  outline-offset: 3px;
+}
+
+html[data-winter] .leaflet-container {
+  background: var(--winter-night);
+  color: var(--foreground);
+}
+
+html[data-winter] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(168deg) saturate(0.63) brightness(0.86);
+}
+
+html[data-winter] .leaflet-container :is(.leaflet-popup-content-wrapper, .leaflet-popup-tip, .leaflet-bar a, .leaflet-control-attribution) {
+  background: var(--winter-panel);
+  color: var(--foreground);
+}
+
+html[data-winter] .leaflet-container a {
+  color: var(--winter-ice);
+}
+
+html[data-winter] .winter-footer {
+  display: grid;
+  gap: 0.55rem;
+  border-top: 1px solid #e7bd7a40;
+  padding: 1.55rem 1rem;
+  background: var(--winter-night);
+  color: var(--winter-gold);
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+.winter-morse {
+  color: var(--muted);
+  font: 0.78rem/1.8 ui-monospace, Consolas, monospace;
+  letter-spacing: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+html[data-page-hidden] :is(.winter-lights, .winter-snow, .winter-home-backdrop)::before,
+html[data-page-hidden] :is(.winter-lights, .winter-snow, .winter-home-backdrop)::after {
+  animation-play-state: paused;
+}
+
+@media (max-width: 46rem) {
+  html[data-theme="dark"][data-winter] .winter-sidebar {
+    background: linear-gradient(150deg, #162e47, var(--winter-night)) !important;
+  }
+
+  html[data-winter] .winter-sidebar > div:last-child {
+    gap: 0.85rem;
+    padding: 1.1rem 1rem;
+  }
+
+  html[data-winter] .winter-station-badge {
+    display: none;
+  }
+
+  html[data-winter] .winter-mobile-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-block: 0.85rem 0.5rem;
+    padding: 0.62rem 0.8rem;
+    color: var(--winter-ice);
+    border: 1px solid var(--winter-line);
+    border-radius: 0.65rem;
+    background: var(--winter-panel);
+  }
+
+  html[data-winter] #station-navigation[data-navigation-expanded="false"] {
+    display: none;
+  }
+
+  html[data-winter] #station-navigation[data-navigation-expanded="true"] {
+    margin-top: 0.55rem;
+  }
+
+  html[data-winter] .winter-home-hero {
+    border-radius: 1.5rem;
+  }
+
+  html[data-winter] .winter-home-backdrop {
+    height: 23rem;
+    background:
+      linear-gradient(0deg, #0c1a2a 3%, #0c1a2ac9 44%, transparent 82%),
+      var(--winter-scenery) 70% top / cover no-repeat;
+  }
+
+  html[data-winter] .winter-home-intro {
+    padding-top: 7.5rem;
+    justify-content: flex-end;
+  }
+
+  html[data-winter] .winter-solar-header {
+    min-height: 8.6rem;
+    align-items: center;
+    background-position: 70% center;
+  }
+}
+
+@media (max-width: 24rem) {
+  html[data-winter] .theme-bar-inner {
+    align-items: flex-start;
+  }
+
+  html[data-winter] .theme-options {
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-winter][data-winter-snow] :is(.winter-snow, .winter-snow-accumulation) {
+    display: none;
+  }
+
+  html[data-winter] :is(.winter-lights, .winter-home-backdrop)::before,
+  html[data-winter] :is(.winter-lights, .winter-home-backdrop)::after {
+    animation: none;
+  }
+}

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { ThemeToggle } from "@/app/components/theme-toggle";
 import { getSupabaseBrowserClient, isSupabaseConfigured } from "@/src/lib/supabase";
 
 type NavigationItem = {
@@ -234,7 +233,6 @@ export function Sidebar() {
         </div>
 
         <div className="space-y-4">
-          <ThemeToggle />
 
           {isCheckingAuth ? (
             <div className="h-[52px] animate-pulse rounded-[1.5rem] bg-slate-900/10" aria-label="Ověřuji přihlášení" />
