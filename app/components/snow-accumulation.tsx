@@ -7,7 +7,7 @@ import { subscribeAppearance } from "@/src/lib/theme";
 const namedPanels = ".glass-panel, .winter-home-hero, .winter-solar-header, .solar-panel, .solar-overview-card";
 const panelCandidates = `${namedPanels}, :is(main, aside) :is(a[class], article, details, div, fieldset, figure, header, li[class], section)`;
 const growthMs = 14_000;
-const brushRadius = 21;
+const brushRadius = 24;
 
 type Point = { x: number; y: number };
 type Crumb = Point & { born: number; drift: number; size: number };
@@ -22,6 +22,47 @@ function isSnowPanel(element: Element, bounds: DOMRectReadOnly) {
   const rounded = parseFloat(style.borderTopLeftRadius) > 0 || parseFloat(style.borderTopRightRadius) > 0;
   const filled = style.backgroundImage !== "none" || !["transparent", "rgba(0, 0, 0, 0)"].includes(style.backgroundColor);
   return outlined || (rounded && filled);
+}
+
+function shovelCursor() {
+  const icon = document.createElement("canvas");
+  icon.width = 46;
+  icon.height = 46;
+  const draw = icon.getContext("2d");
+  if (!draw) return "auto";
+
+  draw.translate(14, 33);
+  draw.rotate(Math.PI / 5);
+  draw.lineJoin = "round";
+
+  draw.fillStyle = "#b77942";
+  draw.strokeStyle = "#302032";
+  draw.lineWidth = 1.5;
+  draw.beginPath();
+  draw.roundRect(-2, -30, 4, 24, 1);
+  draw.fill();
+  draw.stroke();
+
+  draw.fillStyle = "#91cfff";
+  draw.beginPath();
+  draw.roundRect(-5, -35, 10, 7, 2.5);
+  draw.fill();
+  draw.stroke();
+
+  draw.fillStyle = "#3387b6";
+  draw.strokeStyle = "#effaff";
+  draw.beginPath();
+  draw.moveTo(-8, -9);
+  draw.lineTo(8, -9);
+  draw.lineTo(10, 1);
+  draw.quadraticCurveTo(10, 5, 6, 5);
+  draw.lineTo(-6, 5);
+  draw.quadraticCurveTo(-10, 5, -10, 1);
+  draw.closePath();
+  draw.fill();
+  draw.stroke();
+
+  return `url("${icon.toDataURL()}") 14 33, auto`;
 }
 
 export function SnowAccumulation() {
@@ -87,7 +128,7 @@ export function SnowAccumulation() {
       const cleared = bank.cleared.get(index);
       const age = activeTime - (cleared ?? bank.appeared);
       if (cleared !== undefined && age >= growthMs) bank.cleared.delete(index);
-      const shape = 4.1 + 1.35 * Math.sin(index * 2.4) + 1.15 * Math.cos(index * 0.8);
+      const shape = 8.5 + 2.3 * Math.sin(index * 2.4) + 1.8 * Math.cos(index * 0.8);
       return Math.min(1, age / growthMs) * shape;
     }
 
@@ -99,11 +140,16 @@ export function SnowAccumulation() {
       const dx = end.x - start.x;
       const dy = end.y - start.y;
       const distanceSquared = dx * dx + dy * dy;
+      let nearSnow = false;
       for (const panel of visible) {
         const bank = banks.get(panel);
         const ledge = edge(panel);
         if (!bank || !ledge || Math.min(start.y, end.y) > ledge.y + brushRadius ||
           Math.max(start.y, end.y) < ledge.y - brushRadius) continue;
+        if (Math.abs(end.y - ledge.y) <= brushRadius &&
+          end.x >= ledge.x - 6 && end.x <= ledge.x + ledge.step * ledge.count + 6) {
+          nearSnow = true;
+        }
         for (let index = 1; index < ledge.count; index++) {
           const x = ledge.x + index * ledge.step;
           const projection = distanceSquared ? ((x - start.x) * dx + (ledge.y - start.y) * dy) / distanceSquared : 0;
@@ -117,10 +163,12 @@ export function SnowAccumulation() {
           }
         }
       }
+      root.toggleAttribute("data-winter-shovel", nearSnow);
     }
 
     function resetPointer() {
       pointer = undefined;
+      root.removeAttribute("data-winter-shovel");
     }
 
     function paint(now: number) {
@@ -183,6 +231,7 @@ export function SnowAccumulation() {
       window.removeEventListener("pointermove", sweep);
       root.removeEventListener("pointerleave", resetPointer);
       window.removeEventListener("blur", resetPointer);
+      window.removeEventListener("scroll", resetPointer, true);
       resetPointer();
     }
 
@@ -205,11 +254,15 @@ export function SnowAccumulation() {
       }
       if (running) return;
       running = true;
+      if (!root.style.getPropertyValue("--winter-shovel-cursor")) {
+        root.style.setProperty("--winter-shovel-cursor", shovelCursor());
+      }
       lastPaint = performance.now();
       mutations.observe(document.body, { childList: true, subtree: true });
       window.addEventListener("pointermove", sweep, { passive: true });
       root.addEventListener("pointerleave", resetPointer);
       window.addEventListener("blur", resetPointer);
+      window.addEventListener("scroll", resetPointer, { capture: true, passive: true });
       frame = requestAnimationFrame(paint);
     }
 
@@ -224,6 +277,7 @@ export function SnowAccumulation() {
       motion.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
       unsubscribe();
+      root.style.removeProperty("--winter-shovel-cursor");
     };
   }, []);
 

@@ -171,6 +171,11 @@ html[data-winter][data-winter-snow] .winter-snow-accumulation {
   z-index: 2;
 }
 
+html[data-winter-shovel],
+html[data-winter-shovel] * {
+  cursor: var(--winter-shovel-cursor, auto) !important;
+}
+
 .winter-snow::before,
 .winter-snow::after {
   content: "";
