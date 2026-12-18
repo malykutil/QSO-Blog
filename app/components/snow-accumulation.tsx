@@ -4,13 +4,25 @@ import { useEffect, useRef } from "react";
 
 import { subscribeAppearance } from "@/src/lib/theme";
 
-const panels = ".glass-panel, .winter-home-hero, .winter-solar-header, .solar-panel, .solar-overview-card";
+const namedPanels = ".glass-panel, .winter-home-hero, .winter-solar-header, .solar-panel, .solar-overview-card";
+const panelCandidates = `${namedPanels}, :is(main, aside) :is(a[class], article, details, div, fieldset, figure, header, li[class], section)`;
 const growthMs = 14_000;
 const brushRadius = 21;
 
 type Point = { x: number; y: number };
 type Crumb = Point & { born: number; drift: number; size: number };
 type Bank = { cleared: Map<number, number>; appeared: number };
+
+function isSnowPanel(element: Element, bounds: DOMRectReadOnly) {
+  if (element.matches(namedPanels)) return true;
+  if (bounds.width < 64 || bounds.height < 42 || element.parentElement?.closest(".leaflet-container")) return false;
+
+  const style = window.getComputedStyle(element);
+  const outlined = parseFloat(style.borderTopWidth) > 0 && parseFloat(style.borderBottomWidth) > 0;
+  const rounded = parseFloat(style.borderTopLeftRadius) > 0 || parseFloat(style.borderTopRightRadius) > 0;
+  const filled = style.backgroundImage !== "none" || !["transparent", "rgba(0, 0, 0, 0)"].includes(style.backgroundColor);
+  return outlined || (rounded && filled);
+}
 
 export function SnowAccumulation() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -36,14 +48,20 @@ export function SnowAccumulation() {
     const visible = new Set<Element>();
     const intersections = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting && banks.has(entry.target)) visible.add(entry.target);
-        else visible.delete(entry.target);
+        if (entry.isIntersecting && banks.has(entry.target) && isSnowPanel(entry.target, entry.boundingClientRect)) {
+          visible.add(entry.target);
+        } else {
+          visible.delete(entry.target);
+        }
       }
     });
-    const mutations = new MutationObserver(() => { panelsChanged = true; });
+    const containsElement = (nodes: NodeList) => Array.from(nodes).some((node) => node.nodeType === Node.ELEMENT_NODE);
+    const mutations = new MutationObserver((records) => {
+      panelsChanged ||= records.some(({ addedNodes, removedNodes }) => containsElement(addedNodes) || containsElement(removedNodes));
+    });
 
     function collectPanels() {
-      const current = new Set(document.querySelectorAll(panels));
+      const current = new Set(document.querySelectorAll(panelCandidates));
       for (const panel of banks.keys()) {
         if (current.has(panel)) continue;
         intersections.unobserve(panel);
